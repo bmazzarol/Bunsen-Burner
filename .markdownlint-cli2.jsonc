@@ -6,6 +6,8 @@
   // legitimately run longer than 80 characters.
   // MD041 (first line must be a heading) is disabled: every landing page hero
   // opens with the project logo and puts the title on the next line.
+  // AnalyzerReleases.*.md is read by the Roslyn release tracking analyzer,
+  // and its table syntax cannot satisfy markdownlint.
   "config": {
     "MD013": false,
     "MD041": false
@@ -17,6 +19,7 @@
     "!**/__examples__/**",
     "!**/_site/**",
     "!**/.github/**",
-    "!**/*.verified.md"
+    "!**/*.verified.md",
+    "!**/AnalyzerReleases.*.md"
   ]
 }

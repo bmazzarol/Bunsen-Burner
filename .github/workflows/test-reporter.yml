@@ -8,6 +8,9 @@ on:
 jobs:
   report:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
     steps:
       - uses: dorny/test-reporter@v1
         with:
