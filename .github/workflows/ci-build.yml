@@ -13,6 +13,7 @@ jobs:
     name: Build and analyze
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       checks: write
       pull-requests: write
     steps:

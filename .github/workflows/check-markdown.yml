@@ -14,6 +14,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       statuses: write
     steps:
       - uses: bmazzarol/bmazzarol/.github/actions/check-markdown@main
