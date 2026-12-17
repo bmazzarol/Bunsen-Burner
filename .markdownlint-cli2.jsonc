@@ -8,6 +8,7 @@
   // opens with the project logo and puts the title on the next line.
   // AnalyzerReleases.*.md is read by the Roslyn release tracking analyzer,
   // and its table syntax cannot satisfy markdownlint.
+  // BenchmarkDotNet.Artifacts is generated benchmark output, never source.
   "config": {
     "MD013": false,
     "MD041": false
@@ -20,6 +21,7 @@
     "!**/_site/**",
     "!**/.github/**",
     "!**/*.verified.md",
-    "!**/AnalyzerReleases.*.md"
+    "!**/AnalyzerReleases.*.md",
+    "!**/BenchmarkDotNet.Artifacts/**"
   ]
 }
