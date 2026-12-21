@@ -1,4 +1,4 @@
-﻿name: Test Reporter
+name: Test Reporter
 
 on:
   workflow_run:
@@ -8,6 +8,10 @@ on:
 jobs:
   report:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      checks: write
     steps:
       - uses: dorny/test-reporter@v1
         with:

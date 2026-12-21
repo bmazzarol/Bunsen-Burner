@@ -1,32 +1,22 @@
-﻿<!-- markdownlint-disable MD033 MD041 -->
-<div align="center">
-
-<img src="fire-icon.png" alt="Bunsen Burner" width="150px"/>
+![Bunsen Burner](fire-icon.png)
 
 # Bunsen Burner
 
-[:running: **_Getting Started_**](https://bmazzarol.github.io/Bunsen-Burner/articles/getting-started.html)
-|
-[:books: **_Documentation_**](https://bmazzarol.github.io/Bunsen-Burner)
+**Arrange, act and assert, enforced by the compiler.**
 
-[![Nuget](https://img.shields.io/nuget/v/BunsenBurner)](https://www.nuget.org/packages/BunsenBurner/)
-[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=bmazzarol_Bunsen-Burner&metric=coverage)](https://sonarcloud.io/summary/new_code?id=bmazzarol_Bunsen-Burner)
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=bmazzarol_Bunsen-Burner&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=bmazzarol_Bunsen-Burner)
-[![CD Build](https://github.com/bmazzarol/Bunsen-Burner/actions/workflows/cd-build.yml/badge.svg)](https://github.com/bmazzarol/Bunsen-Burner/actions/workflows/cd-build.yml)
-[![Check Markdown](https://github.com/bmazzarol/Bunsen-Burner/actions/workflows/check-markdown.yml/badge.svg)](https://github.com/bmazzarol/Bunsen-Burner/actions/workflows/check-markdown.yml)
+A test DSL for C# that turns arrange-act-assert into a composable pipeline, and disposes everything the arrange and act stages create.
 
-Set :fire: to your old tests!
-A better way to write tests :test_tube: in C#.
+[![Nuget](https://img.shields.io/nuget/v/BunsenBurner)](https://www.nuget.org/packages/BunsenBurner/) [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=bmazzarol_Bunsen-Burner&metric=coverage)](https://sonarcloud.io/summary/new_code?id=bmazzarol_Bunsen-Burner) [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=bmazzarol_Bunsen-Burner&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=bmazzarol_Bunsen-Burner) [![CD Build](https://github.com/bmazzarol/Bunsen-Burner/actions/workflows/cd-build.yml/badge.svg)](https://github.com/bmazzarol/Bunsen-Burner/actions/workflows/cd-build.yml) [![Check Markdown](https://github.com/bmazzarol/Bunsen-Burner/actions/workflows/check-markdown.yml/badge.svg)](https://github.com/bmazzarol/Bunsen-Burner/actions/workflows/check-markdown.yml)
 
-</div>
+[:running: **_Getting Started_**](https://bmazzarol.github.io/Bunsen-Burner/articles/getting-started.html) | [:books: **_Documentation_**](https://bmazzarol.github.io/Bunsen-Burner/)
 
 ## Features
 
 * Test framework-agnostic
 * Zero dependencies
-* Easy to use DSL
-* More maintainable
-* Easier to refactor
+* A DSL that makes the stage order part of the types
+* Stages are delegates, so shared code lifts out into helpers
+* Disposables created in the test are disposed for you
 
 Convert semantically equivalent tests from this,
 
@@ -66,10 +56,7 @@ public Task ExampleTest() =>
 
 ## Getting Started
 
-To use this library, simply include `BunsenBurner.dll` in your project or grab
-it from [NuGet](https://www.nuget.org/packages/BunsenBurner/), and add this to
-the top of each test `.cs` file
-that needs it:
+Add the package, then import it in each test file that needs it:
 
 ```C#
 // for AAA style tests

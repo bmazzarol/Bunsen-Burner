@@ -1,0 +1,27 @@
+{
+  // Shared markdownlint settings for every repo in the monorepo.
+  // Synced by scripts/ci-sync.sh (workflows apply) into each repo root.
+  //
+  // MD013 (line length) is disabled: docfx articles, tables and code samples
+  // legitimately run longer than 80 characters.
+  // MD041 (first line must be a heading) is disabled: every landing page hero
+  // opens with the project logo and puts the title on the next line.
+  // AnalyzerReleases.*.md is read by the Roslyn release tracking analyzer,
+  // and its table syntax cannot satisfy markdownlint.
+  // BenchmarkDotNet.Artifacts is generated benchmark output, never source.
+  "config": {
+    "MD013": false,
+    "MD041": false
+  },
+  "globs": [
+    "**/*.md",
+    "!**/node_modules/**",
+    "!LICENSE.md",
+    "!**/__examples__/**",
+    "!**/_site/**",
+    "!**/.github/**",
+    "!**/*.verified.md",
+    "!**/AnalyzerReleases.*.md",
+    "!**/BenchmarkDotNet.Artifacts/**"
+  ]
+}

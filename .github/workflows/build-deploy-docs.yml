@@ -1,6 +1,7 @@
-﻿name: Build and Deploy Docs
+name: Build and Deploy Docs
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
 
@@ -8,10 +9,12 @@ jobs:
   build-and-deploy-docs:
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     steps:
       - uses: bmazzarol/bmazzarol/.github/actions/build-deploy-docs@main
         with:
-          docsProjectPath: BunsenBurner.Docs
-          csProjFileName: BunsenBurner.Docs.csproj
+          docsProjectPath: ${{ vars.DOCS_PROJECT_PATH }}
+          csProjFileName: ${{ vars.CS_PROJ_FILE_NAME }}
+          dotnetVersion: ${{ vars.DOTNET_VERSION }}

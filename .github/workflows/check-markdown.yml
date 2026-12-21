@@ -1,6 +1,7 @@
-﻿name: Check Markdown
+name: Check Markdown
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
@@ -13,9 +14,9 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       statuses: write
     steps:
       - uses: bmazzarol/bmazzarol/.github/actions/check-markdown@main
         with:
-          targetMdFiles: |
-            "BunsenBurner*/**/*.md" "BunsenBurner.Docs/**/*.md" "*.md" "!LICENSE.md"
+          targetMdFiles: ${{ vars.MARKDOWN_GLOBS || '"**/*.md" "!node_modules/**" "!LICENSE.md" "!**/__examples__/**" "!**/_site/**"' }}
