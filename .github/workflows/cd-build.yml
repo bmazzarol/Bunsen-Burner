@@ -12,6 +12,10 @@ on:
 env:
   PACKAGE_VERSION: ${{ github.event.inputs.version || github.event.release.tag_name }}
 
+permissions:
+  id-token: write
+  contents: read
+
 jobs:
   publish:
     name: Publish to Nuget
@@ -20,5 +24,6 @@ jobs:
       - uses: bmazzarol/bmazzarol/.github/actions/cd-build@main
         with:
           version: ${{ env.PACKAGE_VERSION }}
+          nugetUser: ${{ secrets.NUGET_USER }}
           nugetKey: ${{ secrets.NUGET_API_KEY }}
           dotnetVersion: ${{ vars.DOTNET_VERSION }}
