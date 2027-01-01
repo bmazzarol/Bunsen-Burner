@@ -36,23 +36,39 @@ let
       cp -rL "$sdk" "$out/sdk/$(basename "$sdk")"
     done
     # The runtime docfx's BuildHost runs on has no matching sdk directory,
-    # so alias every bundled runtime version to the sdk directory.
-    sv="$(basename "$(ls -d "$out/sdk"/* | head -1)")"
+    # so alias every bundled runtime version to the sdk directory. A future
+    # nixpkgs could ship several sdk versions; alias to the highest.
+    sv="$(basename "$(ls -d "$out/sdk"/* | sort -V | tail -1)")"
     for rv in ${pkgs.dotnet-sdk_11}/share/dotnet/shared/Microsoft.NETCore.App/*; do
       ln -sfn "$out/sdk/$sv" "$out/sdk/$(basename "$rv")"
     done
     for rt in ${pkgs.dotnet-sdk_11}/share/dotnet/shared/Microsoft.NETCore.App/* \
               ${channelPkgs.dotnet-sdk_10}/share/dotnet/shared/Microsoft.NETCore.App/*; do
-      ln -s "$rt" "$out/shared/Microsoft.NETCore.App/$(basename "$rt")"
+      ln -sfn "$rt" "$out/shared/Microsoft.NETCore.App/$(basename "$rt")"
     done
     mkdir -p "$out/shared/Microsoft.AspNetCore.App"
     for rt in ${pkgs.dotnet-sdk_11}/share/dotnet/shared/Microsoft.AspNetCore.App/* \
               ${channelPkgs.dotnet-sdk_10}/share/dotnet/shared/Microsoft.AspNetCore.App/*; do
-      ln -s "$rt" "$out/shared/Microsoft.AspNetCore.App/$(basename "$rt")"
+      ln -sfn "$rt" "$out/shared/Microsoft.AspNetCore.App/$(basename "$rt")"
     done
     for fx in ${channelPkgs.dotnet-sdk_10}/share/dotnet/host/fxr/* \
               ${pkgs.dotnet-sdk_11}/share/dotnet/host/fxr/*; do
-      ln -s "$fx" "$out/host/fxr/$(basename "$fx")"
+      ln -sfn "$fx" "$out/host/fxr/$(basename "$fx")"
+    done
+    # Tests that shell out to dotnet (Augur's package e2e) restore the
+    # targeting pack at the version the SDK names, and with the test's
+    # cleared NuGet sources a missing pack is NU1101. The 11 SDK asks for
+    # net10 packs only the pinned revision's 10 SDK carries, so merge both
+    # packs trees per version directory.
+    mkdir -p "$out/packs"
+    for packSrc in ${pkgs.dotnet-sdk_11}/share/dotnet/packs \
+                   ${pkgs.dotnet-sdk_10}/share/dotnet/packs; do
+      for pk in "$packSrc"/*; do
+        mkdir -p "$out/packs/$(basename "$pk")"
+        for ver in "$pk"/*; do
+          ln -sfn "$ver" "$out/packs/$(basename "$pk")/$(basename "$ver")"
+        done
+      done
     done
   '';
 in
